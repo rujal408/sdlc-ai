@@ -1,0 +1,49 @@
+{
+  "agent": {
+    "config": "AGENTS.md",
+    "localConfig": "AGENTS.local.md",
+    "skillsDir": ".agents/skills",
+    "rulesDir": ".agents/rules",
+    "memoryDir": ".agents/memory"
+  },
+  "model": {
+    "default": "claude-sonnet-4-6",
+    "fast": "claude-haiku-4-5-20251001",
+    "powerful": "claude-opus-4-6"
+  },
+  "behavior": {
+    "confirmDestructive": true,
+    "autoCommit": false,
+    "verboseOutput": false,
+    "maxFilesPerEdit": 10
+  },
+  "context": {
+    "includeGitStatus": true,
+    "includeGitLog": 10,
+    "includeDiagnostics": true,
+    "autoLoadRules": true,
+    "autoLoadSkills": false
+  },
+  "output": {
+    "format": "markdown",
+    "terse": true,
+    "showLineNumbers": true,
+    "diffOnEdit": true
+  },
+  "hooks": {
+    "preEdit": [],
+    "postEdit": [],
+    "preCommit": [".agents/hooks/pre-commit.sh"],
+    "postCommit": [],
+    "onError": []
+  },
+  "ignore": [
+    "*.secret",
+    "*.local.*",
+    ".env*",
+    ".agents/memory/**",
+    "node_modules/**",
+    "dist/**",
+    ".git/**"
+  ]
+}

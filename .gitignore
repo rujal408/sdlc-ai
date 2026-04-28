@@ -1,0 +1,22 @@
+# Local agent overrides — never commit
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Agent memory — session-specific, not shared
+!.claude/memory/.gitkeep
+
+# Secrets
+.env
+.env.*
+*.secret
+*.pem
+*.key
+
+# Common build artifacts
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+target/
