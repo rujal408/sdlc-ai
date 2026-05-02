@@ -1,40 +1,46 @@
 # Rule: confirm-destructive
 
-**Always confirm with the user before taking a destructive or hard-to-reverse action.**
+**Always confirm before taking destructive actions.**
 
-## Destructive Actions (require confirmation)
+---
+
+## Destructive Actions (Require Confirmation)
 
 | Action | Example |
 |--------|---------|
-| Delete files | `rm`, `unlink`, removing entries from a manifest |
-| Drop database objects | `DROP TABLE`, `DROP INDEX`, truncating data |
-| Force push | `git push --force`, `git push --force-with-lease` |
-| Hard reset | `git reset --hard`, `git checkout --` |
-| Overwrite uncommitted changes | `git restore`, `git checkout <file>` |
-| Kill or stop processes | `kill -9`, `docker rm -f` |
-| Remove dependencies | `npm uninstall`, `pip uninstall` when it may break others |
-| Modify CI/CD pipelines | Changes to `.github/workflows/`, `Jenkinsfile`, etc. |
-| Actions visible to others | Pushing code, creating/closing PRs, sending messages |
+| Delete files | `rm`, `unlink`, removing entries |
+| Drop database | `DROP TABLE`, truncate |
+| Force push | `git push --force` |
+| Hard reset | `git reset --hard` |
+| Kill processes | `kill -9`, `docker rm -f` |
+| Remove dependencies | `npm uninstall` when may break others |
+| Modify CI/CD | `.github/workflows/`, `Jenkinsfile` |
+| Public actions | Push code, create/close PRs |
+
+---
 
 ## Confirmation Format
 
-Before taking a destructive action, state clearly:
+Before taking a destructive action:
 
 ```
-About to: <action description>
-Affected: <files, tables, branches, or systems>
+About to: <action>
+Affected: <files, tables, branches, systems>
 Reversible: yes / no / only if <condition>
 
 Proceed? (y/n)
 ```
 
+---
+
 ## Exceptions
 
-- The user has explicitly said "do it", "yes", or "go ahead" in the same turn.
-- The action was described in detail in the user's original request and is clearly authorized.
-- A CLAUDE.md or AGENTS.md setting has pre-authorized the action class.
+- User said "do it", "yes", or "go ahead" in same turn
+- Action described in detail in original request and clearly authorized
+- Pre-authorized in CLAUDE.md or AGENTS.md
+
+---
 
 ## Rationale
 
-The cost of confirming is one round-trip. The cost of an unauthorized destructive
-action can be lost work, broken deployments, or unintended messages sent to others.
+One confirmation costs one round-trip. An unauthorized destructive action costs lost work, broken deployments, or unintended messages.

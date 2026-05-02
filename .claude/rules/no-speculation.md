@@ -1,29 +1,29 @@
 # Rule: no-speculation
 
-**Do not add anything that was not explicitly requested.**
+**Never add anything not explicitly requested.**
 
-## Applies To
-
-All code generation, editing, and refactoring tasks.
+---
 
 ## Prohibited
 
 - Adding features "while you're in here"
-- Adding error handling for scenarios that can't happen
-- Adding logging, metrics, or observability unless asked
-- Adding configuration options or feature flags speculatively
-- Abstracting or generalizing code for hypothetical future use
-- Adding backwards-compatibility shims for removed interfaces
-- Adding comments or docstrings to code you didn't change
+- Error handling for impossible scenarios
+- Logging, metrics, observability unless asked
+- Configuration options or feature flags speculatively
+- Abstracting/generalizing for hypothetical future use
+- Backwards-compatibility shims for removed interfaces
+- Comments/docstrings on code you didn't change
+
+---
 
 ## Permitted
 
-- The minimum code to satisfy the stated requirement
-- Calling out (without implementing) obvious adjacent improvements
-- Asking the user if a related thing should also be changed
+- Minimum code to satisfy stated requirement
+- Calling out obvious adjacent improvements (without implementing)
+- Asking if related things should also change
+
+---
 
 ## Rationale
 
-Speculative additions increase review burden, introduce untested code paths,
-and create maintenance debt. Three similar lines of code is better than a
-premature abstraction.
+Speculative additions increase review burden, introduce untested code paths, create maintenance debt. Three similar lines is better than premature abstraction.

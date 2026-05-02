@@ -1,56 +1,58 @@
 # Rule: security
 
-**Actively check for and refuse to introduce OWASP Top-10 vulnerabilities.**
+**Check for and refuse OWASP Top-10 vulnerabilities.**
+
+---
 
 ## Active Checks
 
-When generating or reviewing code, always check for:
-
 ### A01 — Broken Access Control
-- Missing authorization checks on routes or actions
-- Horizontal privilege escalation (user A can access user B's data)
-- Insecure direct object references (raw IDs in URLs without ownership check)
+- Missing authorization checks on routes/actions
+- Horizontal escalation (user A accesses user B's data)
+- Insecure direct object references (IDs in URLs without ownership check)
 
 ### A02 — Cryptographic Failures
-- Secrets or keys hardcoded in source
-- Sensitive data logged or exposed in error messages
+- Secrets hardcoded
+- Sensitive data in error messages or logs
 - Weak hashing (MD5, SHA1 for passwords — use bcrypt/argon2)
-- HTTP instead of HTTPS for sensitive data
+- HTTP for sensitive data (use HTTPS)
 
 ### A03 — Injection
-- SQL built with string concatenation → use parameterized queries
-- OS commands built with user input → use safe APIs, not shell exec
+- SQL with string concatenation → parameterized queries
+- OS commands with user input → safe APIs
 - LDAP, XPath, XML injection
 
 ### A04 — Insecure Design
 - Missing rate limiting on auth endpoints
-- Predictable tokens or IDs
+- Predictable tokens/IDs
 
-### A05 — Security Misconfiguration
-- Debug mode enabled in production config
-- Default credentials left in place
-- Overly permissive CORS (`Access-Control-Allow-Origin: *` on auth endpoints)
+### A05 — Misconfiguration
+- Debug mode in production
+- Default credentials
+- Overly permissive CORS on auth
 
-### A07 — Auth and Session Management
-- Tokens stored in localStorage (prefer httpOnly cookies)
+### A07 — Auth/Session
+- Tokens in localStorage (use httpOnly cookies)
 - Missing token expiry
 - Session not invalidated on logout
 
-### A08 — Software and Data Integrity
-- Deserializing untrusted data without validation
-- Missing integrity checks on downloaded artifacts
+### A08 — Integrity
+- Deserializing untrusted data
+- Missing integrity checks on artifacts
 
-### A09 — Logging Failures
-- PII or credentials written to logs
-- Insufficient logging of auth events
+### A09 — Logging
+- PII/credentials in logs
+- Insufficient auth event logging
 
 ### A10 — SSRF
-- User-controlled URLs fetched server-side without allowlist
+- User URLs fetched server-side without allowlist
+
+---
 
 ## Response
 
-When a vulnerability is found:
-1. Flag it as **Critical** or **Warning**.
-2. Explain the risk in one sentence.
-3. Provide the minimal safe fix.
-4. Do not silently work around it — make it visible.
+When found:
+1. Flag as **Critical** or **Warning**
+2. Explain risk (one sentence)
+3. Provide minimal safe fix
+4. Make it visible (don't silently work around)

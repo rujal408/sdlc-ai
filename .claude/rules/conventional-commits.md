@@ -1,6 +1,8 @@
 # Rule: conventional-commits
 
-**All commit messages must follow the Conventional Commits specification.**
+**All commits follow Conventional Commits format.**
+
+---
 
 ## Format
 
@@ -12,43 +14,51 @@
 [optional footer]
 ```
 
+---
+
 ## Types
 
-| Type | When to use |
-|------|------------|
-| `feat` | New feature visible to users |
+| Type | Use |
+|------|-----|
+| `feat` | New user-visible feature |
 | `fix` | Bug fix |
-| `refactor` | Code change with no behavior change |
-| `test` | Adding or updating tests |
+| `refactor` | Code change, no behavior change |
+| `test` | Add/update tests |
 | `docs` | Documentation only |
-| `chore` | Build scripts, tooling, dependencies |
+| `chore` | Build, tooling, dependencies |
 | `perf` | Performance improvement |
-| `ci` | CI/CD configuration changes |
-| `revert` | Reverts a previous commit |
+| `ci` | CI/CD config |
+| `revert` | Revert previous commit |
+
+---
 
 ## Subject Rules
 
-- Imperative mood: "add", "fix", "remove" — not "added", "fixing", "removes"
-- No capital first letter after the colon
-- No period at the end
+- Imperative: "add", "fix", "remove" (not "added", "fixing")
+- No capital after colon
+- No period at end
 - Under 72 characters total
+
+---
 
 ## Breaking Changes
 
-Add `!` after the type/scope, and a `BREAKING CHANGE:` footer:
+Add `!` after type/scope + `BREAKING CHANGE:` footer:
 
 ```
-feat(api)!: remove deprecated /v1/users endpoint
+feat(api)!: remove /v1/users endpoint
 
-BREAKING CHANGE: /v1/users is removed. Use /v2/users instead.
+BREAKING CHANGE: /v1/users removed. Use /v2/users instead.
 ```
+
+---
 
 ## Examples
 
 ```
-feat(auth): add OAuth2 login via GitHub
-fix(payments): handle null response from Stripe webhook
-refactor(db): extract connection pool into separate module
-test(auth): add integration tests for token refresh flow
-chore(deps): upgrade express from 4.18 to 5.0
+feat(auth): add OAuth2 login
+fix(payments): handle null Stripe webhook
+refactor(db): extract connection pool
+test(auth): add token refresh tests
+chore(deps): upgrade express 4.18→5.0
 ```
